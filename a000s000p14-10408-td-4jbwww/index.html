@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Konva Context Menu</title>
+    <style>
+      #container {
+        width: 800px;
+        height: 600px;
+        border: 1px solid black;
+      }
+
+      .context-menu {
+        position: absolute;
+        display: none;
+        background-color: #2f3237;
+        border: 1px solid #2f3237;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 10000;
+        font-family: 'calibri';
+        width: 200px;
+        /* Adjusted width to fit text */
+      }
+
+      .context-menu-item {
+        padding: 8px 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        /* Vertically center items */
+        color: #f3f4f4;
+      }
+
+      .context-menu-item:hover {
+        background-color: #474b51;
+      }
+
+      .icon {
+        margin-right: 8px;
+        min-width: 25px;
+        text-align: center;
+        font-size: 15px !important;
+      }
+
+      .menu-text {
+        flex: 1;
+        /* Take the remaining space */
+        font-size: 15px;
+      }
+
+      .shortcut {
+        font-size: 0.85em;
+        color: #6d6f73;
+        margin-left: auto;
+        /* Align to the right */
+      }
+
+      /* Rotate fa-cut icon */
+      .fa-cut {
+        transform: rotate(-90deg);
+        /* Rotate left by 90 degrees */
+        display: inline-block;
+        /* Ensures the transform works correctly */
+      }
+    </style>
+    <!-- Include Font Awesome 4.x -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+
+  <body>
+    <div id="container"></div>
+    <div id="context-menu" class="context-menu">
+      <div class="context-menu-item">
+        <i class="fa fa-cut icon"></i> <span class="menu-text">Cut</span>
+        <span class="shortcut">Ctrl+X</span>
+      </div>
+      <div class="context-menu-item">
+        <i class="fa fa-copy icon"></i> <span class="menu-text">Copy</span>
+        <span class="shortcut">Ctrl+C</span>
+      </div>
+      <div class="context-menu-item">
+        <i class="fa fa-paste icon"></i> <span class="menu-text">Paste</span>
+        <span class="shortcut">Ctrl+V</span>
+      </div>
+      <div class="context-menu-item">
+        <i class="fa fa-trash-o icon"></i>
+        <span class="menu-text">Delete</span> <span class="shortcut">Del</span>
+      </div>
+    </div>
+  </body>
+</html>
