@@ -1,0 +1,82 @@
+<div id="container" class="containerDiv">
+
+</div>
+
+<ng-template #dataTemplate let-data="item" let-odd="mOdd" let-even="mEven" let-index="mIndex">
+
+  <!-- <div [ngClass]="{ 'divclass1': odd, 'divclass2': even }" [id]="'div' + (data.id)"
+  draggable="true"
+  (dragstart)="onDragStart($event, data.id)" 
+  (drag)="onDrag($event,data.id)"
+       (dragover)="onDragOver($event,data.id)" 
+       (drop)="onDrop($event, data.id)"
+       (click)="manualConnection(data.id)"> -->
+  <div [ngClass]="{ 'divclass1': odd, 'divclass2': even }" [id]="'div' + (data.id)" (click)="manualConnection($event,data.id)">
+    <div class="content-class">
+      <!-- <span *ngIf="data.children && data.children.length > 0" [class.arrow-down]="!data.isExpand" [class.arrow-up]="data.isExpand"></span> -->
+      <span  *ngIf="data.children && data.children.length > 0" class="arrow"
+        (click)="expandOrCollapse($event,data)">{{data.isExpand ? '&#9660;': '&#9650;'}} </span>
+
+      <span>{{data.name}}</span>
+      <!-- <div class="dotclass"></div> -->
+    </div>
+  </div>
+
+  <ng-container *ngIf="data.children && data.children.length > 0 && data.isExpand">
+    <div class="subclass" *ngFor="let childData of data.children; let index = index;let odd = odd; let even = even">
+      <ng-container [ngTemplateOutlet]="dataTemplate" [ngTemplateOutletContext]="{
+        item: childData,
+        mOdd : odd,
+        mEven: even,
+        mIndex: index
+      }">
+      </ng-container>
+    </div>
+  </ng-container>
+</ng-template>
+
+<div class="col-12">
+  <div class="col-6">
+    <div class="leftclass" (scroll)="onScroll($event)">
+
+      <!-- <ng-container *ngFor="let i of [].constructor(50); let index = index;let odd = odd; let even = even">
+      <div [ngClass]="{ 'divclass1': odd, 'divclass2': even }" [id]="'div' + (index + 1)">
+        
+      </div>
+    </ng-container> -->
+
+      <ng-container *ngFor="let sData of sourceList; let index = index;let odd = odd; let even = even">
+        <ng-container [ngTemplateOutlet]="dataTemplate" [ngTemplateOutletContext]="{
+              item: sData,
+              mOdd : odd,
+              mEven: even,
+              mIndex: index
+            }">
+        </ng-container>
+      </ng-container>
+
+
+    </div>
+  </div>
+
+  <div class="col-6">
+    <div class="rightclass" (scroll)="onScroll($event)">
+
+      <!-- <ng-container *ngFor="let i of [].constructor(50); let index = index;let odd = odd; let even = even">
+      <div [ngClass]="{ 'divclass1': odd, 'divclass2': even }" [id]="'div' + (index + 51)">
+        
+      </div>
+    </ng-container> -->
+
+      <ng-container *ngFor="let sData of targetList; let index = index;let odd = odd; let even = even">
+        <ng-container [ngTemplateOutlet]="dataTemplate" [ngTemplateOutletContext]="{
+              item: sData,
+              mOdd : odd,
+              mEven: even,
+              mIndex: index
+            }">
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+</div>

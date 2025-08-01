@@ -1,0 +1,89 @@
+p {
+  font-family: Lato;
+}
+
+.containerDiv {
+  position: absolute;
+  z-index: -1000;
+}
+
+
+.arrow-down {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid black;
+}
+
+.arrow {
+  font-size: 20px;
+}
+
+.col-12 {
+  width: 100%;
+  display: flex;
+  border: 1px solid;
+}
+
+.col-6 {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.leftclass .subclass .divclass1 .content-class,.leftclass .subclass .divclass2 .content-class{
+  margin-left: 10px;
+}
+
+.rightclass .subclass .divclass1 .content-class,.rightclass .subclass .divclass2 .content-class{
+  margin-left: 10px;
+}
+
+
+
+.leftclass,
+.rightclass {
+  height: 500px;
+  overflow: auto;
+  width: 120px;
+  border: 1px solid;
+}
+.divclass1 {
+  position: relative;
+  height: 30px;
+  border-bottom: 1px solid black;
+  /* border-bottom: 0px; */
+}
+
+.divclass2 {
+  position: relative;
+  height: 30px;
+  border-bottom: 1px solid black;
+  /* border-bottom: 0px; */
+}
+
+.dotclass {
+  display: none;
+  width: 5px;
+  height: 5px;
+  border: 1px solid red;
+  position: absolute;
+  top: 12px;
+  left: 110px;
+}
+
+.divclass1 :hover .dotclass , .divclass2 :hover .dotclass{
+  display: block;
+}
+
+/* Add this CSS rule to prevent text selection */
+.containerDiv, .leftclass, .rightclass, .content-class, .dotclass {
+  user-select: none; /* Disable text selection */
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+}
+
+
